@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickFix Mobile Care | Mobile Repair Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">📱 QuickFix <span>Mobile Care</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#products">Services &amp; Prices</a>
+        <a href="#calculator">Repair Calculator</a>
+        <a href="#contact">Book Repair / Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Home Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Certified Technicians • Same-Day Express Repair</span>
+        <h1>Fast &amp; Reliable Smartphone Repair Centre</h1>
+        <p>
+          Broken screen, weak battery, charging port issue, or water damage? We repair Android &amp; iPhone devices using genuine spare parts with a 90-day service warranty.
+        </p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">View Repair Rates</a>
+          <a href="#calculator" class="btn btn-outline">Estimate Repair Cost</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>⚡ Express Repair Rates</h3>
+        <ul>
+          <li><strong>Display / Screen Replacement</strong> — From ₹1,499</li>
+          <li><strong>Original Battery Replacement</strong> — From ₹899</li>
+          <li><strong>Charging Port / Mic Repair</strong> — ₹450</li>
+          <li><strong>Software Flash &amp; Unlock</strong> — ₹350</li>
+        </ul>
+        <p class="timing">🕒 Open Mon–Sun: 10:00 AM – 9:00 PM</p>
+      </div>
+    </div>
+
+    <!-- Highlights Bar -->
+    <div class="container highlights">
+      <div class="highlight-box">🛡️ <strong>90-Day Warranty</strong><span>On all spare parts</span></div>
+      <div class="highlight-box">⏱️ <strong>45-Min Express Fix</strong><span>For screen &amp; battery</span></div>
+      <div class="highlight-box">🔒 <strong>100% Data Privacy</strong><span>Zero data loss guarantee</span></div>
+      <div class="highlight-box">🆓 <strong>Free Diagnosis</strong><span>No fix, no service fee</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Services & Prices Section -->
+  <section id="products" class="section">
+    <div class="container">
+      <h2 class="section-title">Repair Services &amp; Prices</h2>
+      <p class="section-subtitle">Click <strong>"+ Add to Estimate"</strong> on any service to calculate your total repair cost.</p>
+
+      <!-- Category Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-category="all">All Services</button>
+        <button class="filter-btn" data-category="hardware">Hardware &amp; Screen</button>
+        <button class="filter-btn" data-category="battery">Battery &amp; Charging</button>
+        <button class="filter-btn" data-category="software">Software &amp; Protection</button>
+      </div>
+
+      <!-- Service Cards Grid -->
+      <div class="product-grid" id="productGrid"></div>
+
+      <!-- Complete Price List Table -->
+      <div class="table-wrapper">
+        <h3>📋 Standard Repair Rate Card</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Service Name</th>
+              <th>Category</th>
+              <th>Est. Time</th>
+              <th>Starting Price (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="rateTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Repair Price Calculator Section -->
+  <section id="calculator" class="section bg-cool">
+    <div class="container">
+      <h2 class="section-title">Repair Cost Calculator</h2>
+      <p class="section-subtitle">Select your phone tier and required repairs to get an instant cost estimate.</p>
+
+      <div class="calc-grid">
+        <!-- Left: Add Service Controls -->
+        <div class="card">
+          <h3>Select Device &amp; Issue</h3>
+
+          <div class="form-group">
+            <label for="deviceTier">Smartphone Category</label>
+            <select id="deviceTier">
+              <option value="1">Budget / Standard Android (1x Base Rate)</option>
+              <option value="1.3">Mid-Range / 5G Phone (1.3x Rate)</option>
+              <option value="1.8">Flagship / iPhone Series (1.8x Rate)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calcItem">Select Repair Service / Part</label>
+            <select id="calcItem"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="calcQty">Number of Devices / Quantity</label>
+            <input type="number" id="calcQty" value="1" min="1" max="10" />
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="pickupCheck" />
+            <label for="pickupCheck">Doorstep Pickup &amp; Drop Service (+₹99)</label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="temperedCheck" />
+            <label for="temperedCheck">Add 9H Edge-to-Edge Tempered Glass (+₹199)</label>
+          </div>
+
+          <button type="button" id="addToCalcBtn" class="btn btn-primary full-width">+ Add Repair to Estimate</button>
+        </div>
+
+        <!-- Right: Live Estimate Summary -->
+        <div class="card">
+          <div class="bill-header">
+            <h3>🧾 Estimated Repair Bill</h3>
+            <button type="button" id="clearBillBtn" class="btn-link">Clear All</button>
+          </div>
+
+          <ul id="billList" class="bill-list">
+            <li class="empty-msg">No repairs selected yet. Choose a service to calculate cost.</li>
+          </ul>
+
+          <div class="bill-totals">
+            <div class="total-row"><span>Parts &amp; Service Subtotal:</span><span id="subTotal">₹0.00</span></div>
+            <div class="total-row"><span>Add-ons (Pickup / Glass):</span><span id="addonCharge">₹0.00</span></div>
+            <div class="total-row discount"><span>Combo Discount (10% on 2+ repairs):</span><span id="discountAmt">-₹0.00</span></div>
+            <div class="total-row"><span>GST (18%):</span><span id="gstAmt">₹0.00</span></div>
+            <div class="total-row grand-total"><span>Total Estimated Cost:</span><span id="grandTotal">₹0.00</span></div>
+          </div>
+
+          <button type="button" id="copyToOrderBtn" class="btn btn-outline full-width">Book This Repair ↓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Repair Booking / Enquiry Form & Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">Book a Repair / Send Enquiry</h2>
+      <p class="section-subtitle">Fill out the form below to book a repair slot or ask about spare part availability.</p>
+
+      <div class="contact-grid">
+        <!-- Validated Booking Form -->
+        <form id="orderForm" class="card" novalidate>
+          <h3>Repair Booking &amp; Enquiry Form</h3>
+
+          <div class="form-group">
+            <label for="custName">Customer Name *</label>
+            <input type="text" id="custName" placeholder="e.g., Sourav Mondal" />
+            <small class="error-msg" id="nameError"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custPhone">Mobile Number (10 digits) *</label>
+              <input type="tel" id="custPhone" placeholder="e.g., 9830123456" maxlength="10" />
+              <small class="error-msg" id="phoneError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneModel">Phone Brand &amp; Model *</label>
+              <input type="text" id="phoneModel" placeholder="e.g., Redmi Note 13 / iPhone 14" />
+              <small class="error-msg" id="modelError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceMode">Service Mode *</label>
+            <select id="serviceMode">
+              <option value="Walk-in Store Repair">Walk-in Store Repair</option>
+              <option value="Doorstep Pickup & Drop">Doorstep Pickup &amp; Drop</option>
+              <option value="Spare Part Price Enquiry">Spare Part Price Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderDetails">Problem Description / Estimated Services *</label>
+            <textarea id="orderDetails" rows="4" placeholder="Describe your phone problem (or click 'Book This Repair' above)"></textarea>
+            <small class="error-msg" id="detailsError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">Submit Repair Request</button>
+          <div id="formSuccess" class="success-banner" style="display: none;"></div>
+        </form>
+
+        <!-- Shop Contact Details -->
+        <div class="card contact-info">
+          <h3>Visit Our Service Centre</h3>
+          <p><strong>📍 Shop Address:</strong><br />Shop No. 14, Ground Floor, Chandni Chowk Electronic Market, Kolkata – 700072</p>
+          <p><strong>📞 Helpline / WhatsApp:</strong><br />+91 98310 77290 / 033-2212-4901</p>
+          <p><strong>✉️ Email Support:</strong><br />support@quickfixmobile.in</p>
+          <p><strong>🕒 Working Hours:</strong><br />Monday – Sunday: 10:00 AM to 9:00 PM</p>
+
+          <div class="warranty-box">
+            <strong>Our Repair Guarantee:</strong>
+            <p>All screen and battery replacements include a 90-day replacement warranty and free post-repair checkup.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 QuickFix Mobile Care, Kolkata. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
